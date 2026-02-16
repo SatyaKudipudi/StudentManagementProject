@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <style>
+        body{
+    background-image: url("{{ url_for('static', filename='register_student.jpg') }}");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+        form{
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            width: 350px;
+            margin: 50px auto;
+            border-radius: 10px;
+        }
+        h1{
+           text-align:center;
+           color:white;
+           padding:25px;
+           font-family:Arial, Helvetica, sans-serif;
+           font-style: italic;
+           font-weight: bold;
+           
+        }
+       
+    </style>
+</head>
+<body>
+    <h1 >Student Registration Form</h1>
+
+    <form action="/register" method="post">
+
+        <label>Enter Student ID:</label>
+        <input type="number" name="sir" required><br><br>
+
+        <label>Enter Student Name:</label>
+        <input type="text" name="sname" required><br><br>
+
+        <label>Enter Student Branch:</label>
+        <input type="text" name="sbranch" required><br><br>
+
+        <label>Enter Your Marks:</label>
+        <input type="number" name="smarks" required><br><br>
+
+        <label>Enter Your Phone No:</label>
+        <input type="tel" name="spno" required><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>

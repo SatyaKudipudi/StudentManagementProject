@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Students</title>
+    <style>
+    body{
+        background-image: url("{{ url_for('static', filename='view_student.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+    }
+
+    h1{
+        text-align:center;
+        color:white;
+        margin-top:30px;
+    }
+
+    table{
+        margin:50px auto;
+        width:80%;
+        border-collapse: collapse;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(10px);
+        color:white;
+        border-radius:12px;
+        overflow:hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    th{
+        background:#00bcd4;
+        padding:12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    td{
+        padding:12px;
+        text-align:center;
+    }
+
+    tr:nth-child(even){
+        background: rgba(255,255,255,0.1);
+    }
+
+    tr:hover{
+        background: rgba(0,188,212,0.3);
+        transition: 0.3s;
+    }
+
+    a{
+        text-decoration:none;
+        color:#00ffff;
+        font-weight:bold;
+    }
+
+    a:hover{
+        color:white;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Student Data</h1>
+
+<table>
+<tr>
+    <th>SID</th>
+    <th>Name</th>
+    <th>Branch</th>
+    <th>Marks</th>
+    <th>Phone</th>
+    <th>Update</th>
+    <th>Delte</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{s[0]}}</td>
+    <td>{{s[1]}}</td>
+    <td>{{s[2]}}</td>
+    <td>{{s[3]}}</td>
+    <td>{{s[4]}}</td>
+    <td><a href="/update/{{s[0]}}">Update</a></td>
+    <td><a href="/delete/{{s[0]}}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h2 style="text-align:center;"><a href="/">Go Back</a></h2>
+
+</body>
+</html>

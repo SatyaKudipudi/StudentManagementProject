@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body{
+            background: linear-gradient(135deg,#00bcd4,#006064);
+            font-family: Arial;
+            margin:0;
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        .top{
+            text-align:center;
+            margin:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 20px;
+            margin:10px;
+            background:white;
+            color:#006064;
+            text-decoration:none;
+            border-radius:6px;
+            font-weight:bold;
+        }
+
+        table{
+            margin:30px auto;
+            width:80%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        th{
+            background:#00bcd4;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        .update{
+            background:#4CAF50;
+            color:white;
+            padding:5px 10px;
+            border-radius:4px;
+            text-decoration:none;
+        }
+
+        .delete{
+            background:#f44336;
+            color:white;
+            padding:5px 10px;
+            border-radius:4px;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Dashboard</h1>
+
+<div class="top">
+    <a href="/" class="btn">New Registration</a>
+    <a href="/view" class="btn">View Students</a>
+    <h2 style="color:white;">Total Students: {{ total }}</h2>
+</div>
+
+<table>
+<tr>
+    <th>SID</th>
+    <th>Name</th>
+    <th>Branch</th>
+    <th>Marks</th>
+    <th>Phone</th>
+    <th>Update</th>
+    <th>Delete</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{s[0]}}</td>
+    <td>{{s[1]}}</td>
+    <td>{{s[2]}}</td>
+    <td>{{s[3]}}</td>
+    <td>{{s[4]}}</td>
+    <td><a href="/update/{{s[0]}}" class="update">Update</a></td>
+    <td><a href="/delete/{{s[0]}}" class="delete">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
